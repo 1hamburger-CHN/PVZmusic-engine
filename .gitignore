@@ -18,6 +18,7 @@
 *.mid
 *.png
 *.jpg
+!docs/roof_demo_preview.jpg
 *.webp
 *.glb
 *.fbx

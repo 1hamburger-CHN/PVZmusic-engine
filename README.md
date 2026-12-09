@@ -2,7 +2,16 @@
 
 把《植物大战僵尸》一代原声音乐「一层层拆开」做成可视化视频的引擎：读取游戏自带的 MO3 音乐文件，逐声道还原出音符事件与分层音轨，再用 HTML Canvas / WebGL 逐帧绘制关卡音序器画面，最后通过 Chrome 截帧、FFmpeg 编码生成 1920×1080 / 30 fps 的视频。
 
-> **本仓库不包含任何游戏文件、原曲音频、由原曲扒出的音符数据或成片。** 运行前需要你自己拥有正版游戏，并用仓库里的提取脚本从**你自己的**游戏目录解出所需文件。本项目与游戏的开发商、发行商（PopCap / EA）无关，仅供学习与研究。
+> **本仓库不包含任何游戏原文件、原曲分轨或由原曲扒出的音符数据。** 运行前需要你自己拥有正版游戏，并用仓库里的提取脚本从**你自己的**游戏目录解出所需文件。本项目与游戏的开发商、发行商（PopCap / EA）无关，仅供学习与研究。
+
+## 效果演示（屋顶关 · Graze the Roof）
+
+> **说明**：下方示例视频为全屏水印版（**Heisenberg制作**），**仅供参考学习，禁止商用及二次搬运**。
+
+[![屋顶关示例视频（点击观看完整水印版）](docs/roof_demo_preview.jpg)](https://github.com/1hamburger-CHN/PVZmusic-engine/releases/download/demo/roof_demo_watermarked.mp4)
+
+- 👉 [点击观看 / 下载《屋顶关》完整水印示例视频（1080p，约 35 MB，仅供参考学习）](https://github.com/1hamburger-CHN/PVZmusic-engine/releases/download/demo/roof_demo_watermarked.mp4)
+- Release 页面：[demo](https://github.com/1hamburger-CHN/PVZmusic-engine/releases/tag/demo)
 
 ## 里面有什么
 
