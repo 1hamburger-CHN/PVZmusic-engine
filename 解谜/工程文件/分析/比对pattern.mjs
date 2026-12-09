@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { Module } from '../../../引擎/mpt/mpt.mjs';
+import { GAME } from '../../../工具/paths.mjs';
+const m = new Module(fs.readFileSync(`${GAME}/sounds/mainmusic.mo3`));
+const cmp = (pa, pb, chs) => { let d = []; const n = Math.min(m.patternRows(pa), m.patternRows(pb)); for (let r = 0; r < n; r++) for (const c of chs) { const a = m.fmt(pa, r, c), b = m.fmt(pb, r, c); if (a !== b) d.push(`r${r} c${c}: ${a} | ${b}`); } return d; };
+const all = Array.from({ length: m.numChannels }, (_, i) => i);
+const show = (a, b, chs = all) => { const d = cmp(a, b, chs); console.log(`p${a} vs p${b}: ${d.length} 处不同`, d.slice(0, 12).join('\n  ')); };
+show(152, 153);
+show(148, 149, [0, 1, 2, 3, 4, 5, 6]);
+show(149, 150, [0, 1, 2, 3, 4, 5, 6, 11, 12, 13]);
+console.log('b6 最后一行:', all.map((c) => m.fmt(153, 255, c)).filter((s) => /\S/.test(s.replace(/[.\s-]/g, ''))).join(' / '));
+console.log('b5 最后一行:', all.map((c) => m.fmt(152, 255, c)).filter((s) => /\S/.test(s.replace(/[.\s-]/g, ''))).join(' / '));

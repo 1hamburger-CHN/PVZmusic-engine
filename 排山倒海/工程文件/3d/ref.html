@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>参考图</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1024" height="1024"></canvas>
+<script type="module">
+// 把游戏里一个植物/僵尸的待机第一帧画大，白底，给 Codex 生三视图当参考。?n=Melonpult&a=anim_idle&s=4
+import { loadImageMap, getImage, ReanimDef, drawReanim, reanimBounds } from '../../../引擎/画面/reanim.js';
+const GAME = '/' + encodeURIComponent('游戏本体') + '/';
+const DER = GAME + encodeURIComponent('_派生') + '/';
+const q = new URLSearchParams(location.search);
+const n = q.get('n'), anim = q.get('a') || 'anim_idle', img = q.get('img');
+const hide = new Set((q.get('hide') || '').split(',').filter(Boolean));
+const c = document.getElementById('c'), g = c.getContext('2d');
+try {
+  await loadImageMap(DER + 'images.json', GAME);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, 1024);
+  if (img) {
+    const im = await getImage(img);
+    const s = Math.min(900 / im.width, 900 / im.height);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(im, 512 - im.width * s / 2, 512 - im.height * s / 2, im.width * s, im.height * s);
+  } else {
+    const def = await ReanimDef.load(n, DER + 'reanim/', GAME);
+    // 先画到大画布上量出实际像素范围，再缩放居中
+    const tmp = document.createElement('canvas'); tmp.width = tmp.height = 1200; const tg = tmp.getContext('2d');
+    tg.translate(400, 400); drawReanim(tg, def, anim, 0, { frame: +(q.get('f') || 0), loop: false, hide });
+    const d = tg.getImageData(0, 0, 1200, 1200).data; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+    for (let y = 0; y < 1200; y++) for (let x = 0; x < 1200; x++) if (d[(y * 1200 + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const s = Math.min(900 / (x1 - x0), 900 / (y1 - y0));
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(tmp, x0, y0, x1 - x0, y1 - y0, 512 - (x1 - x0) * s / 2, 512 - (y1 - y0) * s / 2, (x1 - x0) * s, (y1 - y0) * s);
+  }
+  window.__ready = true;
+} catch (e) { window.__error = String(e && e.stack || e); }
+</script>
+</body></html>

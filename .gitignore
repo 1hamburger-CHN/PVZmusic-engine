@@ -1,0 +1,33 @@
+# 游戏文件和由它派生的东西，一律不提交
+游戏本体/
+**/工程文件/audio/
+**/拆好了*/
+**/参考MIDI/
+**/试听/
+**/成片*/
+**/发布包/
+# 媒体与模型
+*.mp4
+*.mov
+*.wav
+*.ogg
+*.mp3
+*.flac
+*.mo3
+*.f32
+*.mid
+*.png
+*.jpg
+*.webp
+*.glb
+*.fbx
+*.pak
+*.reanim
+*.compiled
+# 环境
+node_modules/
+__pycache__/
+.venv/
+工具/环境/
+stems/
+music-kit/
